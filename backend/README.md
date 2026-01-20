@@ -185,6 +185,24 @@ Deletes a todo by ID.
 
 ---
 
+### Clears Todo List
+
+**DELETE** `/api/todos/clear`
+
+Deletes all items from Todo list.
+
+**Responses**
+
+* **200 OK** – Todos cleared
+
+```json
+{
+  "message": "All todos cleared successfully"
+}
+```
+
+---
+
 ## 🧠 Architecture Notes
 
 * Routes are defined using **Express Router**
