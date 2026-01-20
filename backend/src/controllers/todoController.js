@@ -22,6 +22,7 @@ export default class TodoController {
         if (index === -1) {
             return null;
         }
+        updatedTodo.id = parseInt(id);
         todos[index] = updatedTodo;
         return updatedTodo;
     }
