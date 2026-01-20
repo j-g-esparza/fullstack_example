@@ -21,7 +21,7 @@ const EditTodo = ({ clearEditTodo, editTodo, handleUpdateTodo }) => {
     <section className="fixed h-screen w-screen z-10 flex items-center justify-center top-0 left-0 bg-black/70">
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-3/4 md:w-1/4 h-1/4 px-12 py-8 rounded flex flex-col"
+        className="bg-white w-3/4 md:w-1/4 px-12 py-8 rounded flex flex-col"
       >
         <header className="flex justify-between items-center mb-4">
           <h2 className="text-2xl">Edit Todo</h2>
@@ -41,7 +41,7 @@ const EditTodo = ({ clearEditTodo, editTodo, handleUpdateTodo }) => {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
-          className="border-2 border-gray-300 rounded p-1 h-10"
+          className="border-2 border-gray-300 rounded p-1 h-10 mb-2 mt-1"
         />
         <label htmlFor="edit-completed">Completed? (Check for yes)</label>
         <input
@@ -50,9 +50,9 @@ const EditTodo = ({ clearEditTodo, editTodo, handleUpdateTodo }) => {
           id="edit-completed"
           checked={completed}
           onChange={(e) => setCompleted(e.target.checked)}
-          className="border-2 border-gray-300 rounded p-1 h-10 self-start"
+          className="border-2 border-gray-300 rounded p-1 h-10 self-start mt-2"
         />
-        <button type="submit" className="">
+        <button type="submit" className="self-start bg-blue-600 text-white px-4 py-2 rounded mt-4 hover:cursor-pointer hover:bg-blue-800">
           Edit Todo
         </button>
       </form>
