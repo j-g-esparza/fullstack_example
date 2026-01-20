@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react';
 import { FaPlus } from "react-icons/fa";
-import './styles/app.css'
+import './styles/app.css';
+import { getTodos } from './services/todoService';
 
 const App = () => {
   const [todo, setTodo] = useState('');
@@ -13,6 +14,14 @@ const App = () => {
       console.log(error.message);
     }
   }
+
+  useEffect(() => {
+    const handleGetTodos = async () => {
+      const todos = await getTodos();
+      setTodos(todos);
+    };
+    handleGetTodos();
+  }, []);
   return (
     <main className='app'>
       <section className='bg-white w-3/4 md:w-1/4 h-3/4 px-12 py-8 rounded flex flex-col'>
@@ -23,9 +32,15 @@ const App = () => {
             <button type="submit" className='bg-purple-700 h-full w-12 flex items-center justify-center rounded hover:cursor-pointer hover:bg-purple-900'><FaPlus color='white' size={22} /></button>
           </section>
         </form>
-        <section className='flex-1'></section>
+        <section className='flex-1'>
+          {todos?.map((todo) => (
+            <section key={todo.id} className='border-b-2 border-gray-200 py-4'>
+              <p className='text-lg'>{todo.title}</p>
+            </section>
+          ))}
+        </section>
         <section className='flex h-10 items-center justify-between'>
-          <p className='text-lg'>You have pending tasks</p>
+          <p className='text-lg'>You have {todos?.length || 0} pending tasks</p>
           <button type='button' className='bg-purple-700 text-white text-lg w-32 h-full rounded hover:cursor-pointer hover:bg-purple-900'>Clear All</button>
         </section>
       </section>
