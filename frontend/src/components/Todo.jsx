@@ -10,7 +10,7 @@ const Todo = ({ todo, handleDeleteTodo, setEditTodo }) => {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <h1>{todo.title}</h1>
+      <h1 className={`${todo.completed ? "line-through text-gray-500" : ""}`}>{todo.title}</h1>
       {hovered && (
         <section className="absolute top-0 right-0">
           <button
