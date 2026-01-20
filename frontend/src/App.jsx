@@ -1,4 +1,5 @@
 import React from 'react'
+import { FaPlus } from "react-icons/fa";
 import './styles/app.css'
 
 const App = () => {
@@ -11,7 +12,7 @@ const App = () => {
         <h1 className='text-3xl font-medium'>Todo App</h1>
         <form onSubmit={handleSubmit}>
           <input type="text" name="todo" id="todo" placeholder='Add your new todo' />
-          <button type="submit"></button>
+          <button type="submit"><FaPlus /></button>
         </form>
         <section className='flex-1'></section>
         <section className='flex'>
