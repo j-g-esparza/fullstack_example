@@ -1,6 +1,6 @@
 const todos = [];
+let currentId = 1;
 export default class TodoController {
-    currentId = 1;
     // Controller function to get all todos
     getAllTodos() {
         return todos;
@@ -11,7 +11,9 @@ export default class TodoController {
     }
     // Controller function to create a new todo
     createTodo(todo) {
+        todo.id = currentId;
         todos.push(todo);
+        currentId++;
         return todo;
     }
     // Controller function to update an existing todo
