@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaTrash } from "react-icons/fa6";
 import { HiOutlinePencilAlt } from "react-icons/hi";
 
-const Todo = ({ todo }) => {
+const Todo = ({ todo, handleDeleteTodo }) => {
   const [hovered, setHovered] = useState(false);
   return (
     <section
@@ -16,7 +16,7 @@ const Todo = ({ todo }) => {
           <button type="button" className="bg-green-600 mr-2 p-1.5 rounded hover:cursor-pointer hover:bg-green-800">
             <HiOutlinePencilAlt color="white" size={18} />
           </button>
-          <button type="button" className="bg-red-500 p-1.5 rounded hover:cursor-pointer hover:bg-red-700">
+          <button type="button" className="bg-red-500 p-1.5 rounded hover:cursor-pointer hover:bg-red-700" onClick={() => handleDeleteTodo(todo.id)}>
             <FaTrash color="white" size={18} />
           </button>
         </section>

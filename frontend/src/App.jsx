@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { FaPlus } from "react-icons/fa";
 import "./styles/app.css";
-import { getTodos, createTodo } from "./services/todoService";
+import { getTodos, createTodo, deleteTodo } from "./services/todoService";
 import Todo from "./components/Todo";
 
 const App = () => {
@@ -23,6 +23,14 @@ const App = () => {
       console.log(error.message);
     }
   };
+  const handleDeleteTodo = async (id) => {
+    try {
+      await deleteTodo(id);
+      setTodos(todos.filter((todo) => todo.id !== id));
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
 
   useEffect(() => {
     const handleGetTodos = async () => {
@@ -56,7 +64,7 @@ const App = () => {
         </form>
         <section className="flex-1 mt-3">
           {todos?.map((todo) => (
-            <Todo key={todo.id} todo={todo} />
+            <Todo key={todo.id} todo={todo} handleDeleteTodo={handleDeleteTodo} />
           ))}
         </section>
         <section className="flex h-10 items-center justify-between">
