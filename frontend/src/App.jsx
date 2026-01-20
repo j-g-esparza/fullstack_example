@@ -3,6 +3,7 @@ import "./styles/app.css";
 import { getTodos, createTodo, deleteTodo, clearTodos } from "./services/todoService";
 import Todo from "./components/Todo";
 import TodoForm from "./components/TodoForm";
+import TodoClearAll from "./components/TodoClearAll";
 
 const App = () => {
   const [todo, setTodo] = useState("");
@@ -57,16 +58,7 @@ const App = () => {
             <Todo key={todo.id} todo={todo} handleDeleteTodo={handleDeleteTodo} />
           ))}
         </section>
-        <section className="flex h-10 items-center justify-between">
-          <p className="text-lg">You have {todos?.length || 0} pending tasks</p>
-          <button
-            type="button"
-            className="bg-purple-700 text-white text-lg w-32 h-full rounded hover:cursor-pointer hover:bg-purple-900"
-            onClick={handleClearTodos}
-          >
-            Clear All
-          </button>
-        </section>
+        <TodoClearAll todos={todos} handleClearTodos={handleClearTodos} />
       </section>
     </main>
   );
