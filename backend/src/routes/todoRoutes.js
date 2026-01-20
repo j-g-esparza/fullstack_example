@@ -61,5 +61,13 @@ router.delete("/todos/:id", (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
-
+router.delete("/todos/clear", (req, res) => {
+    try {
+      const todoController = new TodoController();
+      todoController.clearTodos();
+      res.status(200).json({ message: 'All todos cleared successfully' });
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
+  });
 export default router;

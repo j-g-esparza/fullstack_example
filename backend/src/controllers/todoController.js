@@ -1,4 +1,4 @@
-const todos = [];
+let todos = [];
 let currentId = 1;
 export default class TodoController {
     // Controller function to get all todos
@@ -33,5 +33,9 @@ export default class TodoController {
         }
         const deletedTodo = todos.splice(index, 1);
         return deletedTodo;
+    }
+    clearTodos() {
+        todos = [];
+        return todos;
     }
 }
