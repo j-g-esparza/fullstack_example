@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { IoMdClose } from "react-icons/io";
 
-const EditTodo = ({ clearEditTodo, editTodo }) => {
+const EditTodo = ({ clearEditTodo, editTodo, handleUpdateTodo }) => {
   const [title, setTitle] = useState(editTodo.title);
   const [completed, setCompleted] = useState(editTodo.completed);
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const payload = {
-        title,
+        title: title || "Updated Untitled Todo",
         completed,
       };
+      await handleUpdateTodo(editTodo.id, payload);
       clearEditTodo();
     } catch (error) {
       console.log(error.message);
@@ -39,6 +40,7 @@ const EditTodo = ({ clearEditTodo, editTodo }) => {
           id="edit-title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          required
           className="border-2 border-gray-300 rounded p-1 h-10"
         />
         <label htmlFor="edit-completed">Completed? (Check for yes)</label>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./styles/app.css";
-import { getTodos, createTodo, deleteTodo, clearTodos } from "./services/todoService";
+import { getTodos, createTodo, deleteTodo, clearTodos, updateTodo } from "./services/todoService";
 import Todo from "./components/Todo";
 import TodoForm from "./components/TodoForm";
 import TodoClearAll from "./components/TodoClearAll";
@@ -53,6 +53,14 @@ const App = () => {
       console.log(error.message);
     }
   };
+  const handleUpdateTodo = async (id, updatedTodo) => {
+    try {
+      const newTodo = await updateTodo(id, updatedTodo);
+      setTodos(todos.map((todo) => (todo.id === id ? newTodo : todo)));
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   useEffect(() => {
     const handleGetTodos = async () => {
@@ -74,7 +82,7 @@ const App = () => {
         <TodoClearAll todos={todos} handleClearTodos={handleClearTodos} />
       </section>
       {editTodo.id && (
-        <EditTodo clearEditTodo={clearEditTodo} editTodo={editTodo} />
+        <EditTodo clearEditTodo={clearEditTodo} editTodo={editTodo} handleUpdateTodo={handleUpdateTodo} />
       )}
     </main>
   );
