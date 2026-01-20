@@ -52,6 +52,7 @@ const App = () => {
               placeholder="Add your new todo"
               className="border-2 border-gray-400 py-1 px-3 rounded flex-1 mr-2"
               value={todo}
+              required
               onChange={(e) => setTodo(e.target.value)}
             />
             <button
