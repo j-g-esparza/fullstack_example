@@ -1,5 +1,6 @@
 const todos = [];
 export default class TodoController {
+    currentId = 1;
     // Controller function to get all todos
     getAllTodos() {
         return todos;

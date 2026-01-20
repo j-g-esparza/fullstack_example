@@ -1,71 +1,222 @@
-# =========================
-# Node.js dependencies
-# =========================
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# Todos Backend API
 
-# =========================
-# Environment variables
-# =========================
-.env
-.env.*
-!.env.example
+This directory contains the **Express.js backend** for the Todos application. It exposes a simple REST API for managing todos and is designed to live inside a **monorepo** alongside other services (e.g., frontend, shared packages).
 
-# =========================
-# Logs
-# =========================
-logs/
-*.log
+---
 
-# =========================
-# Runtime data
-# =========================
-pids/
-*.pid
-*.seed
-*.pid.lock
+## 🚀 Getting Started
 
-# =========================
-# Coverage / Testing
-# =========================
-coverage/
-.nyc_output/
+### Prerequisites
 
-# =========================
-# Build output
-# =========================
-dist/
-build/
+* Node.js (v18+ recommended)
+* npm / yarn / pnpm
 
-# =========================
-# Temporary files
-# =========================
-tmp/
-temp/
+### Install Dependencies
 
-# =========================
-# OS files
-# =========================
-.DS_Store
-Thumbs.db
+```bash
+cd backend
+npm install
+```
 
-# =========================
-# Editor / IDE
-# =========================
-.vscode/
-.idea/
-*.swp
-*.swo
+### Run the Server
 
-# =========================
-# Optional: TypeScript
-# =========================
-*.tsbuildinfo
+```bash
+npm run dev
+# or
+npm start
+```
 
-# =========================
-# Optional: Docker
-# =========================
-.dockerignore
+By default, the API will run on:
+
+```
+http://localhost:3500
+```
+
+---
+
+## 🏠 Home Route
+
+### `GET /`
+
+Health check / welcome route.
+
+**Response**
+
+```json
+{
+  "message": "Welcome to the API root!"
+}
+```
+
+---
+
+## 📌 API Overview
+
+Base URL:
+
+```
+/api
+```
+
+All todo-related routes are grouped under `/todos` and handled using an Express `Router`.
+
+---
+
+## 📝 Todos API Documentation
+
+### Get All Todos
+
+**GET** `/api/todos`
+
+Returns a list of all todos.
+
+**Response – 200 OK**
+
+```json
+[
+  {
+    "id": "1",
+    "title": "Learn Express",
+    "completed": false
+  }
+]
+```
+
+---
+
+### Get Todo by ID
+
+**GET** `/api/todos/:id`
+
+Fetch a single todo by its ID.
+
+**Path Parameters**
+
+| Name | Type   | Description |
+| ---- | ------ | ----------- |
+| id   | string | Todo ID     |
+
+**Responses**
+
+* **200 OK** – Todo found
+* **404 Not Found** – Todo does not exist
+
+```json
+{
+  "id": "1",
+  "title": "Learn Express",
+  "completed": false
+}
+```
+
+---
+
+### Create a New Todo
+
+**POST** `/api/todos`
+
+Creates a new todo item.
+
+**Request Body**
+
+```json
+{
+  "title": "Build a Todos API",
+  "completed": false
+}
+```
+
+**Response – 201 Created**
+
+```json
+{
+  "title": "Build a Todos API",
+  "completed": false
+}
+```
+
+---
+
+### Update an Existing Todo
+
+**PUT** `/api/todos/:id`
+
+Updates an existing todo by ID.
+
+**Request Body**
+
+```json
+{
+  "title": "Build a REST API",
+  "completed": true
+}
+```
+
+**Responses**
+
+* **200 OK** – Todo updated
+* **404 Not Found** – Todo does not exist
+
+```json
+{
+  "title": "Build a REST API",
+  "completed": true
+}
+```
+
+---
+
+### Delete a Todo
+
+**DELETE** `/api/todos/:id`
+
+Deletes a todo by ID.
+
+**Responses**
+
+* **200 OK** – Todo deleted
+* **404 Not Found** – Todo does not exist
+
+```json
+{
+  "message": "Todo deleted successfully"
+}
+```
+
+---
+
+## 🧠 Architecture Notes
+
+* Routes are defined using **Express Router**
+* Business logic is handled in a `TodoController`
+* Routes instantiate the controller per request
+* Error handling returns appropriate HTTP status codes
+
+---
+
+## 🛠 Tech Stack
+
+* Node.js
+* Express.js
+* ES Modules (`import/export`)
+
+---
+
+## 🔒 Error Handling
+
+* `404` for missing resources
+* `500` for unexpected server errors
+* JSON responses for API consistency
+
+---
+
+## 📌 Future Improvements
+
+* Input validation (Zod / Joi)
+* Persistent storage (PostgreSQL, MongoDB)
+* Authentication & authorization
+* Centralized error middleware
+* OpenAPI / Swagger docs
+
+---
+
