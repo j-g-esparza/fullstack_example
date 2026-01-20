@@ -4,10 +4,23 @@ import { getTodos, createTodo, deleteTodo, clearTodos } from "./services/todoSer
 import Todo from "./components/Todo";
 import TodoForm from "./components/TodoForm";
 import TodoClearAll from "./components/TodoClearAll";
+import EditTodo from "./components/EditTodo";
 
 const App = () => {
   const [todo, setTodo] = useState("");
   const [todos, setTodos] = useState([]);
+  const [editTodo, setEditTodo] = useState({
+    id: null,
+    title: "",
+    completed: false,
+  });
+  const clearEditTodo = () => {
+    setEditTodo({
+      id: null,
+      title: "",
+      completed: false,
+    });
+  }
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -55,11 +68,14 @@ const App = () => {
         <TodoForm handleSubmit={handleSubmit} todo={todo} setTodo={setTodo} />
         <section className="flex-1 mt-3">
           {todos?.map((todo) => (
-            <Todo key={todo.id} todo={todo} handleDeleteTodo={handleDeleteTodo} />
+            <Todo key={todo.id} todo={todo} handleDeleteTodo={handleDeleteTodo} setEditTodo={setEditTodo} />
           ))}
         </section>
         <TodoClearAll todos={todos} handleClearTodos={handleClearTodos} />
       </section>
+      {editTodo.id && (
+        <EditTodo clearEditTodo={clearEditTodo} editTodo={editTodo} />
+      )}
     </main>
   );
 };
