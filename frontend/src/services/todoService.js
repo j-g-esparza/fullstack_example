@@ -13,3 +13,7 @@ export const deleteTodo = async(id) => {
     const response = await axios.delete(`${apiUrl}/api/todos/${id}`);
     return response.data;
 }
+export const clearTodos = async() => {
+    const response = await axios.delete(`${apiUrl}/api/todos/clear`);
+    return response.data;
+}

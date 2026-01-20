@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { FaPlus } from "react-icons/fa";
 import "./styles/app.css";
-import { getTodos, createTodo, deleteTodo } from "./services/todoService";
+import { getTodos, createTodo, deleteTodo, clearTodos } from "./services/todoService";
 import Todo from "./components/Todo";
 
 const App = () => {
@@ -73,6 +73,7 @@ const App = () => {
           <button
             type="button"
             className="bg-purple-700 text-white text-lg w-32 h-full rounded hover:cursor-pointer hover:bg-purple-900"
+            onClick={clearTodos}
           >
             Clear All
           </button>
