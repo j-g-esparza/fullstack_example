@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 import "./styles/app.css";
 import {
   getTodos,
@@ -41,32 +42,36 @@ const App = () => {
         setTodos([...todos, newTodo]);
       }
       setTodo("");
-    } catch (error) {
-      console.log(error.message);
+      toast.success("Todo created successfully");
+    } catch {
+      toast.error("Failed to create todo");
     }
   };
   const handleDeleteTodo = async (id) => {
     try {
       await deleteTodo(id);
       setTodos(todos.filter((todo) => todo.id !== id));
-    } catch (error) {
-      console.log(error.message);
+      toast.success("Todo deleted successfully");
+    } catch {
+      toast.error("Failed to delete todo");
     }
   };
   const handleClearTodos = async () => {
     try {
       await clearTodos();
       setTodos([]);
-    } catch (error) {
-      console.log(error.message);
+      toast.success("All todos cleared successfully");
+    } catch {
+      toast.error("Failed to clear todos");
     }
   };
   const handleUpdateTodo = async (id, updatedTodo) => {
     try {
       const newTodo = await updateTodo(id, updatedTodo);
       setTodos(todos.map((todo) => (todo.id === id ? newTodo : todo)));
-    } catch (error) {
-      console.log(error.message);
+      toast.success("Todo updated successfully");
+    } catch {
+      toast.error("Failed to update todo");
     }
   };
 
@@ -77,13 +82,18 @@ const App = () => {
         const todos = await getTodos();
         setTodos(todos);
         setLoading(false);
-      } catch (error) {
-        setError(error.message);
+      } catch {
+        setError("Failed to fetch todos");
         setLoading(false);
       }
     };
     handleGetTodos();
   }, []);
+  useEffect(() => {
+    if (error) {
+      toast.error(error);
+    }
+  }, [error]);
   return (
     <main className="app">
       <section className="bg-white w-3/4 md:w-1/4 h-3/4 px-12 py-8 rounded flex flex-col">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { IoMdClose } from "react-icons/io";
+import { toast } from "react-toastify";
 
 const EditTodo = ({ clearEditTodo, editTodo, handleUpdateTodo }) => {
   const [title, setTitle] = useState(editTodo.title);
@@ -13,8 +14,8 @@ const EditTodo = ({ clearEditTodo, editTodo, handleUpdateTodo }) => {
       };
       await handleUpdateTodo(editTodo.id, payload);
       clearEditTodo();
-    } catch (error) {
-      console.log(error.message);
+    } catch {
+      toast.error("Failed to update todo");
     }
   };
   return (
