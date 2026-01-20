@@ -14,6 +14,6 @@ export const deleteTodo = async(id) => {
     return response.data;
 }
 export const clearTodos = async() => {
-    const response = await axios.delete(`${apiUrl}/api/todos/clear`);
+    const response = await axios.delete(`${apiUrl}/api/clear-todos`);
     return response.data;
 }

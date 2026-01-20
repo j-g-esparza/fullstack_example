@@ -31,6 +31,14 @@ const App = () => {
       console.log(error.message);
     }
   }
+  const handleClearTodos = async () => {
+    try {
+      await clearTodos();
+      setTodos([]);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   useEffect(() => {
     const handleGetTodos = async () => {
@@ -73,7 +81,7 @@ const App = () => {
           <button
             type="button"
             className="bg-purple-700 text-white text-lg w-32 h-full rounded hover:cursor-pointer hover:bg-purple-900"
-            onClick={clearTodos}
+            onClick={handleClearTodos}
           >
             Clear All
           </button>
