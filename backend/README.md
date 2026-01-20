@@ -187,7 +187,7 @@ Deletes a todo by ID.
 
 ### Clears Todo List
 
-**DELETE** `/api/todos/clear`
+**DELETE** `/api/clear-todos`
 
 Deletes all items from Todo list.
 
