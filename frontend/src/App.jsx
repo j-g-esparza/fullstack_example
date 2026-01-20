@@ -11,7 +11,7 @@ const App = () => {
     e.preventDefault();
     try {
       const payload = {
-        title: todo,
+        title: todo || "Untitled Todo",
         completed: false,
       };
       const newTodo = await createTodo(payload);
