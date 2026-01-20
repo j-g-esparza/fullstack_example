@@ -1,6 +1,12 @@
 import { useState, useEffect } from "react";
 import "./styles/app.css";
-import { getTodos, createTodo, deleteTodo, clearTodos, updateTodo } from "./services/todoService";
+import {
+  getTodos,
+  createTodo,
+  deleteTodo,
+  clearTodos,
+  updateTodo,
+} from "./services/todoService";
 import Todo from "./components/Todo";
 import TodoForm from "./components/TodoForm";
 import TodoClearAll from "./components/TodoClearAll";
@@ -9,6 +15,8 @@ import EditTodo from "./components/EditTodo";
 const App = () => {
   const [todo, setTodo] = useState("");
   const [todos, setTodos] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
   const [editTodo, setEditTodo] = useState({
     id: null,
     title: "",
@@ -20,7 +28,7 @@ const App = () => {
       title: "",
       completed: false,
     });
-  }
+  };
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -44,7 +52,7 @@ const App = () => {
     } catch (error) {
       console.log(error.message);
     }
-  }
+  };
   const handleClearTodos = async () => {
     try {
       await clearTodos();
@@ -64,8 +72,15 @@ const App = () => {
 
   useEffect(() => {
     const handleGetTodos = async () => {
-      const todos = await getTodos();
-      setTodos(todos);
+      try {
+        setLoading(true);
+        const todos = await getTodos();
+        setTodos(todos);
+        setLoading(false);
+      } catch (error) {
+        setError(error.message);
+        setLoading(false);
+      }
     };
     handleGetTodos();
   }, []);
@@ -75,14 +90,29 @@ const App = () => {
         <h1 className="text-3xl font-medium">Todo App</h1>
         <TodoForm handleSubmit={handleSubmit} todo={todo} setTodo={setTodo} />
         <section className="flex-1 mt-3">
-          {todos?.map((todo) => (
-            <Todo key={todo.id} todo={todo} handleDeleteTodo={handleDeleteTodo} setEditTodo={setEditTodo} />
-          ))}
+          {loading ? (
+            <p>Loading todos...</p>
+          ) : (
+            <>
+              {todos?.map((todo) => (
+                <Todo
+                  key={todo.id}
+                  todo={todo}
+                  handleDeleteTodo={handleDeleteTodo}
+                  setEditTodo={setEditTodo}
+                />
+              ))}
+            </>
+          )}
         </section>
         <TodoClearAll todos={todos} handleClearTodos={handleClearTodos} />
       </section>
       {editTodo.id && (
-        <EditTodo clearEditTodo={clearEditTodo} editTodo={editTodo} handleUpdateTodo={handleUpdateTodo} />
+        <EditTodo
+          clearEditTodo={clearEditTodo}
+          editTodo={editTodo}
+          handleUpdateTodo={handleUpdateTodo}
+        />
       )}
     </main>
   );
