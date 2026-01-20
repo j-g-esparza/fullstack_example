@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { FaPlus } from "react-icons/fa";
 import './styles/app.css';
-import { getTodos } from './services/todoService';
+import { getTodos, createTodo } from './services/todoService';
 
 const App = () => {
   const [todo, setTodo] = useState('');
@@ -9,6 +9,14 @@ const App = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      const payload = {
+        title: todo,
+        completed: false
+      }
+      const newTodo = await createTodo(payload);
+      if (newTodo) {
+        setTodos([...todos, newTodo]);
+      }
       setTodo('');
     } catch (error) {
       console.log(error.message);
